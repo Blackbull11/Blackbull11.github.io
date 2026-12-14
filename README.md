@@ -18,6 +18,20 @@ brain.js        Purpose figure: a live spiking network (nonlinear Hawkes process
 favicon.svg     the boat mark
 cv.pdf          placeholder — replace with your real resume (keep the filename)
 assets/         portrait.jpg, sticker.png, polytechnique.svg  (see assets/README.md)
+Network_Expansion_EDF/  generated copy of the EDF project dashboard (do not edit by hand)
+tools/          sync_nep_dashboard.py, which regenerates Network_Expansion_EDF/
+```
+
+## EDF dashboard
+
+https://aindreasi.tech/Network_Expansion_EDF/ serves the static part of the dashboard of
+[Network_Expansion_Planning_EDF](https://github.com/Blackbull11/Network_Expansion_Planning_EDF)
+(sections 1 to 3 and the annexes, plus the paper PDF). Live computation (section 4) needs the
+local Python server and Gurobi, so the page tells visitors to clone the repo instead.
+After a change to the dashboard, regenerate the folder and commit it:
+
+```bash
+python tools/sync_nep_dashboard.py            # source: ../X_3A/RO_EDF/nep_main
 ```
 
 ## Run locally
