@@ -10,19 +10,29 @@ are needed.
 | `sticker.png` | The cut-out sticker of your face (sunglasses shot) | The little captain on the hero boat | Square, **transparent background** if possible, ~200×200px |
 | `polytechnique.svg` | École Polytechnique logo | The "École Polytechnique · X24" badge in the hero | SVG or PNG; small square mark works best |
 
-### Project media (optional)
+### Project media
 
-Each card in **Projects** has a 16:9 frame above it. An empty frame shows a plain chart
-tile, so nothing looks broken. To fill one, drop the file here and put an `<img>` (or a
-muted, looping `<video>`) inside that card's `<div class="media">` in `index.html`:
+Each card in **Projects** has a 16:9 frame (`<div class="media">`) above its text. Three
+frames hold inline SVG charts drawn in `index.html` and animated on hover by `styles.css`
+(spiking network, NeuroQA, EDF networks); the others hold an image from this folder:
+
+| File | Card |
+|------|------|
+| `masynreas.png` | Multi-Agent Synergistic Reasoning |
+| `scholarmates.webp` | ScholarMates |
+| `ssv2-pipeline.webp` | What Happens Next? (SSv2): four frames into the pipeline, 1600×900 |
+| `agricredit.webp` | AgriCredit |
+| `osix.webp` | Secure Intelligence Platform |
+| `neuroqa-mri.png` | the scan inside the NeuroQA chart |
+
+To fill a frame, put an image inside it with its size and alt text:
 
 ```html
-<div class="media"><img src="assets/eardrop.gif" width="960" height="540" loading="lazy" alt="…"></div>
+<div class="media"><img src="assets/new-project.webp" width="1600" height="900" loading="lazy" alt="…"></div>
 ```
 
-Drop the `aria-hidden="true"` from the frame once it holds something with alt text.
-`scholarmates.webp` already fills the ScholarMates frame. The frame crops to cover, so
-add `class="pin-left"` to the image to keep its left edge (logo, nav) in view.
+The frame crops to cover, so add `class="pin-left"` to the image to keep its left edge
+(logo, nav) in view. On hover the image zooms in slightly and a light beam sweeps it.
 
 ### Notes
 - **`sticker.png` – transparency matters.** The image sits on the hero boat's sail as

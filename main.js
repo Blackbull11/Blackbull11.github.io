@@ -298,9 +298,12 @@
   }
 
   /* ---------- Scroll reveals (staggered) ---------- */
-  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+  // .rise (project cards) is revealed the same way but keeps its own stagger
+  // and animation in styles.css, so its hover lift is never delayed.
+  var reveals = [].slice.call(document.querySelectorAll('.reveal, .rise'));
   var counts = new Map();
   reveals.forEach(function (el) {
+    if (el.classList.contains('rise')) return;
     var p = el.parentNode, n = counts.get(p) || 0;
     el.style.transitionDelay = (Math.min(n, 6) * 80) + 'ms';
     counts.set(p, n + 1);
