@@ -1,6 +1,6 @@
 /* ============================================================
-   Andrea Signoretti — Portfolio interactions
-   scroll reveals · nav voyage boat + active link · compass
+   Andrea Signoretti, portfolio interactions
+   intro (once per session) · hero sea · nav voyage boat + active link
    No libraries. Transform/opacity only. rAF-throttled.
    ============================================================ */
 (function () {
@@ -10,8 +10,12 @@
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IO = 'IntersectionObserver' in window;
 
-  /* ---------- Preloader: title card, one wave passage, then fade out ---------- */
+  /* ---------- Preloader: title card, one wave passage, then fade out ----------
+     Played once per browser session: an inline script in <head> adds .seen to
+     <html> when the flag is already set, and the CSS hides the panel at once. */
   var pre = document.getElementById('preloader');
+  if (pre && root.classList.contains('seen')) { pre.parentNode.removeChild(pre); pre = null; }
+  try { sessionStorage.setItem('intro', '1'); } catch (e) {}
   if (pre) {
     var plVid = pre.querySelector('.pl-video');
     var revealed = false;
@@ -21,7 +25,6 @@
     };
     var reveal = function () {
       if (revealed) return; revealed = true;
-      root.classList.add('booted');      // hero prompt types "whoami" as the page appears
       if (REDUCE) { hide(); return; }
       pre.classList.add('done');
       pre.addEventListener('transitionend', function (e) {
@@ -88,21 +91,6 @@
       requestAnimationFrame(watch);
     }, TITLE);
     setTimeout(reveal, TITLE + PASS * 1000 + 1500);   // hard safety: never trap the page
-  } else {
-    root.classList.add('booted');
-  }
-
-  /* ---------- Work-in-progress terminal: braille spinners ----------
-     Each row starts a few frames apart so they don't tick in lockstep; they
-     only redraw while the hero is on screen. Reduced motion keeps the static dot. */
-  var spins = [].slice.call(document.querySelectorAll('.wip .spin'));
-  if (spins.length && !REDUCE) {
-    var SPIN = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏', spinF = 0;
-    setInterval(function () {
-      if (window.scrollY > window.innerHeight * 1.5) return;
-      spinF = (spinF + 1) % SPIN.length;
-      spins.forEach(function (s, i) { s.textContent = SPIN[(spinF + i * 3) % SPIN.length]; });
-    }, 90);
   }
 
   /* ---------- Hero sea: layered swell the boat actually rides ----------
@@ -297,28 +285,6 @@
     }, { passive: true });
   }
 
-  /* ---------- Scroll reveals (staggered) ---------- */
-  // .rise (project cards) is revealed the same way but keeps its own stagger
-  // and animation in styles.css, so its hover lift is never delayed.
-  var reveals = [].slice.call(document.querySelectorAll('.reveal, .rise'));
-  var counts = new Map();
-  reveals.forEach(function (el) {
-    if (el.classList.contains('rise')) return;
-    var p = el.parentNode, n = counts.get(p) || 0;
-    el.style.transitionDelay = (Math.min(n, 6) * 80) + 'ms';
-    counts.set(p, n + 1);
-  });
-  if (IO && !REDUCE) {
-    var revObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    reveals.forEach(function (el) { revObs.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
   /* ---------- Voyage: the boat under the nav links + active link ----------
      One stop per nav link, in link order. The boat's x is piecewise linear in
      scroll: it is halfway between two links exactly when the next section reaches
@@ -491,123 +457,4 @@
     });
   }
 
-  /* ---------- Scroll cue fade ---------- */
-  var cue = document.getElementById('scrollCue');
-  if (cue) {
-    var hideCue = function () {
-      if (window.scrollY > 40) { cue.classList.add('gone'); window.removeEventListener('scroll', hideCue); }
-    };
-    window.addEventListener('scroll', hideCue, { passive: true });
-  }
-
-  /* ---------- The Compass ---------- */
-  var CFG = [
-    { label: "Multi-Agent Systems", dom: "N", t: 1, a: -25.6, r: 213 },
-    { label: "Neuro-Symbolic AI", dom: "N", t: 1, a: -46.6, r: 202 },
-    { label: "Agentic Systems", dom: "N", t: 1, a: 29.5, r: 213 },
-    { label: "Knowledge Graphs", dom: "N", t: 2, a: 40.8, r: 192 },
-    { label: "RAG", dom: "N", t: 2, a: 61.2, r: 142 },
-    { label: "Explainable AI", dom: "N", t: 2, a: -58.9, r: 175 },
-    { label: "JaCaMo", dom: "N", t: 3, a: -1.4, r: 123 },
-    { label: "Smolagents", dom: "N", t: 3, a: 45.3, r: 157 },
-    { label: "PyTorch", dom: "E", t: 1, a: 71.0, r: 210 },
-    { label: "Deep Learning", dom: "E", t: 1, a: 107.7, r: 222 },
-    { label: "Computer Vision", dom: "E", t: 2, a: 99.0, r: 183 },
-    { label: "HF Transformers", dom: "E", t: 2, a: 115.8, r: 245 },
-    { label: "NLP", dom: "E", t: 2, a: 79.9, r: 134 },
-    { label: "Statistics", dom: "E", t: 3, a: 64.1, r: 242 },
-    { label: "Optimal Control", dom: "E", t: 3, a: 82.3, r: 217 },
-    { label: "Python", dom: "S", t: 1, a: 132.9, r: 140 },
-    { label: "TypeScript", dom: "S", t: 2, a: 174.9, r: 203 },
-    { label: "Docker", dom: "S", t: 2, a: 213.7, r: 195 },
-    { label: "CI/CD", dom: "S", t: 3, a: 227.4, r: 177 },
-    { label: "Git", dom: "S", t: 3, a: 140.0, r: 185 },
-    { label: "Linux", dom: "S", t: 3, a: 189.4, r: 154 },
-    { label: "PHP", dom: "S", t: 3, a: 235.5, r: 150 },
-    { label: "REST APIs", dom: "S", t: 3, a: 159.8, r: 164 },
-    { label: "RDF/OWL", dom: "W", t: 2, a: 283.0, r: 159 },
-    { label: "SQL / SPARQL", dom: "W", t: 2, a: 254.5, r: 211 },
-    { label: "Pandas", dom: "W", t: 2, a: 244.0, r: 244 },
-    { label: "OCR", dom: "W", t: 3, a: 268.3, r: 130 },
-    { label: "Data Pipelines", dom: "W", t: 3, a: 279.8, r: 245 }
-  ];
-  var DOMAINS = {
-    N: { label: "N · Reasoning & Agents", x: 360, y: 30 },
-    E: { label: "E · Machine Learning", x: 600, y: 280 },
-    S: { label: "S · Engineering & DevOps", x: 360, y: 528 },
-    W: { label: "W · Data & Knowledge", x: 120, y: 280 }
-  };
-  var CX = 360, CY = 280;
-  var stage = document.getElementById('compassStage');
-  var needle = document.getElementById('needle');
-  var labelEls = {};
-
-  if (stage && needle) {
-    // domain labels
-    Object.keys(DOMAINS).forEach(function (d) {
-      var el = document.createElement('span');
-      el.className = 'clabel'; el.textContent = DOMAINS[d].label;
-      el.style.left = DOMAINS[d].x + 'px'; el.style.top = DOMAINS[d].y + 'px';
-      stage.appendChild(el); labelEls[d] = el;
-    });
-
-    var words = [];
-    var reset = function () {
-      needle.style.transform = 'rotate(0deg)';
-      words.forEach(function (b) { b.classList.remove('on', 'dim'); });
-      Object.keys(labelEls).forEach(function (d) { labelEls[d].classList.remove('bright'); });
-    };
-    var point = function (w, btn) {
-      needle.style.transform = 'rotate(' + w.a + 'deg)';
-      words.forEach(function (b) {
-        b.classList.toggle('dim', b.dataset.dom !== w.dom && b !== btn);
-      });
-      btn.classList.add('on'); btn.classList.remove('dim');
-      Object.keys(labelEls).forEach(function (d) { labelEls[d].classList.toggle('bright', d === w.dom); });
-    };
-
-    CFG.forEach(function (w) {
-      var rad = w.a * Math.PI / 180;
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'cword t' + w.t; b.textContent = w.label;
-      b.dataset.dom = w.dom;
-      b.style.left = (CX + w.r * Math.sin(rad)) + 'px';
-      b.style.top = (CY - w.r * Math.cos(rad)) + 'px';
-      var enter = function () { point(w, b); };
-      b.addEventListener('mouseenter', enter);
-      b.addEventListener('focus', enter);
-      b.addEventListener('mouseleave', reset);
-      b.addEventListener('blur', reset);
-      stage.appendChild(b); words.push(b);
-    });
-
-    // scale stage to fit its container (keeps the no-overlap layout intact)
-    var wrap = document.querySelector('.compass-radial');
-    var fit = function () {
-      var avail = wrap.clientWidth;
-      var s = Math.min(1, avail / 720);
-      stage.style.transform = 'scale(' + s + ')';
-      wrap.style.height = (560 * s) + 'px';
-    };
-    window.addEventListener('resize', fit, { passive: true });
-    fit();
-  }
-
-  // Mobile tag-group fallback
-  var tagWrap = document.getElementById('compassTags');
-  if (tagWrap) {
-    var groups = { N: [], E: [], S: [], W: [] };
-    CFG.forEach(function (w) { groups[w.dom].push(w.label); });
-    var frag = document.createDocumentFragment();
-    ['N', 'E', 'S', 'W'].forEach(function (d) {
-      var g = document.createElement('div'); g.className = 'tag-group';
-      var h = document.createElement('h4'); h.textContent = DOMAINS[d].label; g.appendChild(h);
-      var pills = document.createElement('div'); pills.className = 'pills';
-      groups[d].forEach(function (t) {
-        var s = document.createElement('span'); s.className = 'pill'; s.textContent = t; pills.appendChild(s);
-      });
-      g.appendChild(pills); frag.appendChild(g);
-    });
-    tagWrap.appendChild(frag);
-  }
 })();

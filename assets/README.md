@@ -32,7 +32,7 @@ To fill a frame, put an image inside it with its size and alt text:
 ```
 
 The frame crops to cover, so add `class="pin-left"` to the image to keep its left edge
-(logo, nav) in view. On hover the image zooms in slightly and a light beam sweeps it.
+(logo, nav) in view. On hover the image zooms in slightly.
 
 ### Notes
 - **`sticker.png` – transparency matters.** The image sits on the hero boat's sail as
@@ -40,8 +40,9 @@ The frame crops to cover, so add `class="pin-left"` to the image to keep its lef
   You can cut it out for free at remove.bg or in any photo editor.
 - If a file is missing, you'll see a tasteful navy/ocean placeholder instead of a broken
   image — nothing will look broken while you gather the assets.
-- Optional: add `og-image.png` (1200×630) for nicer link previews when the site is shared
-  on LinkedIn / social. It's referenced in `index.html`'s `og:image` meta tag.
+- `og-image.png` (1200×630) is the link preview on LinkedIn and other sites, referenced by
+  the `og:image` meta tag in `index.html`. It is a capture of the top of the page: redo it
+  when the hero changes.
 
 ### How to add them
 Copy the three files into this `assets/` folder, then:

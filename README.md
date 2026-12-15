@@ -11,15 +11,16 @@ as static files.
 
 ```
 index.html      all markup + inline SVGs
-styles.css      tokens, layout, compass, responsive, a11y
-main.js         scroll reveals, nav voyage boat + active link, compass needle
+styles.css      tokens, layout, project figures, responsive, a11y
+main.js         intro (once per session), hero sea, nav voyage boat + active link
 brain.js        Purpose figure: a live spiking network (nonlinear Hawkes process with
                 short-term synaptic depression) on a nautical chart of the brain
 favicon.svg     the boat mark
-cv.pdf          placeholder — replace with your real resume (keep the filename)
-assets/         portrait.jpg, sticker.png, polytechnique.svg  (see assets/README.md)
+cv.pdf          the current CV (replace it, keeping the filename)
+assets/         images, PDF reports, og-image.png  (see assets/README.md)
 Network_Expansion_EDF/  generated copy of the EDF project dashboard (do not edit by hand)
-tools/          sync_nep_dashboard.py, which regenerates Network_Expansion_EDF/
+tools/          sync_nep_dashboard.py, which regenerates Network_Expansion_EDF/;
+                og-card.html, the source of assets/og-image.png
 ```
 
 ## EDF dashboard
@@ -64,11 +65,6 @@ The `CNAME` file holds `aindreasi.tech`. DNS at OVH (zone `aindreasi.tech`):
 | CNAME | www | blackbull11.github.io. |
 
 Leave `graind` (A → the VPS) untouched. Then **Settings → Pages → Enforce HTTPS**.
-
-## To finish
-
-- Drop the three images into `assets/` (see [assets/README.md](assets/README.md)).
-- Replace `cv.pdf` with your real CV (keep the name `cv.pdf`).
 
 Built to hit Lighthouse ≥ 95 across the board. All content is real — no lorem ipsum,
 no fabricated links.
