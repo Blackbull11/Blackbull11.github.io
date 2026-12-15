@@ -7,7 +7,9 @@ are needed.
 | File | What it is | Where it appears | Recommended |
 |------|------------|------------------|-------------|
 | `portrait.jpg` | Your professional headshot (the suit photo) | Hero, "chart-pinned" frame | Portrait crop ~4:5, ≥ 600×750px, < 300 KB |
-| `sticker.png` | The cut-out sticker of your face (sunglasses shot) | The little captain on the hero boat | Square, **transparent background** if possible, ~200×200px |
+| `sticker.png` | The cut-out sticker of your face (sunglasses shot) | The captain on the boat of the link-preview card (og-card) | Square, **transparent background** if possible, ~200×200px |
+| `brain-wire.webp` | Wireframe brain (Vecteezy, credited in the footer), cropped to the brain | Hero, the copy wraps around it | Transparent background; a larger source would be sharper on retina screens |
+| `brain-wires-mask.webp` | The same brain's bright wires only, as alpha | Mask for the light sweep over it | Rebuild it whenever `brain-wire.webp` changes |
 | `polytechnique.svg` | École Polytechnique logo | The "École Polytechnique · X24" badge in the hero | SVG or PNG; small square mark works best |
 
 ### Project media
