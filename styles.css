@@ -125,17 +125,11 @@ nav .mark{font-family:'Instrument Serif',serif;font-size:1.15rem;color:var(--ink
 .nav-menu[open] > ul a:hover{background:var(--foam)}
 
 /* ============================ HERO ============================ */
-/* The spiking network is painted over the header's lower edge, fading out towards
-   the top, so the header's bottom padding keeps its dense part clear: the hero is
-   centred in the space above it and grows the header, rather than running into it,
-   when it does not fit. Top padding clears the fixed nav and its voyage line (~85px).
-   svh, where supported, keeps a phone's collapsing toolbar from resizing the band. */
+/* Top padding clears the fixed nav and its voyage line (~85px). */
 header{
-  --net-h:max(220px,34vh);
   position:relative;min-height:100vh;display:flex;align-items:center;
-  overflow:hidden;padding:6.25rem 0 calc(var(--net-h) * .62 + 28px);
+  overflow:hidden;padding:6.25rem 0 4.5rem;
 }
-@supports (height:1svh){header{--net-h:max(220px,34svh)}}
 /* Copy on the left, capped so an open channel stays between it and the portrait. */
 .hero-inner{
   width:100%;max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter);
@@ -173,20 +167,35 @@ h1{
 }
 .portrait-fallback{display:none}
 
-/* Spiking network (hero-net.js) */
-.hero-net{
-  position:absolute;left:0;right:0;bottom:0;height:var(--net-h);pointer-events:none;z-index:4;
-  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 48%);
-  mask-image:linear-gradient(to bottom,transparent,#000 48%);
+/* Brain: floats at the top right of the copy, which wraps around its outline
+   (shape-outside), and leans a little out into the open channel beside it.
+   Pulses run the visual pathways (occipital cortex → temporal and parietal →
+   prefrontal, and back), and each area they reach glows as they arrive. Stroke
+   widths are in drawing units, about 0.5px each at the desktop size. */
+.hero-brain{
+  --hb-w:clamp(210px,21vw,290px);
+  float:right;width:var(--hb-w);aspect-ratio:552/384;
+  margin:.35rem calc(var(--hb-w) * -.2) .3rem .6rem;
+  shape-outside:polygon(41.1% 5.0%,30.9% 7.5%,25.1% 10.0%,20.7% 12.5%,17.3% 15.0%,14.6% 17.5%,12.3% 20.0%,10.4% 22.5%,8.8% 25.0%,7.4% 27.5%,6.2% 30.0%,5.1% 32.5%,4.3% 35.0%,3.6% 37.5%,3.1% 40.0%,2.8% 42.5%,2.6% 45.0%,2.5% 47.5%,2.5% 50.0%,3.1% 52.5%,5.1% 55.0%,8.0% 57.5%,14.1% 60.0%,29.1% 62.5%,28.2% 65.0%,27.9% 67.5%,28.6% 70.0%,30.1% 72.5%,32.7% 75.0%,61.1% 77.5%,61.1% 80.0%,61.3% 82.5%,61.7% 85.0%,62.5% 87.5%,63.5% 90.0%,64.6% 92.5%,65.8% 95.0%,68.1% 97.5%,100% 97.5%,100% 5.0%) border-box;
+  shape-margin:.75rem;
 }
-.hero-net canvas{display:block;width:100%;height:100%}
-.net-note{
-  position:absolute;right:var(--gutter);bottom:calc(var(--net-h) * .5);z-index:5;
-  max-width:19rem;text-align:right;font-size:.8rem;line-height:1.45;color:var(--faded);
-  text-shadow:0 0 4px #FFFFFF,0 0 8px #FFFFFF;
+.hero-brain svg{display:block;width:100%;height:100%;overflow:visible}
+.hb-fill{fill:#FFFFFF}
+.hb-line{fill:none;stroke:var(--ink);stroke-opacity:.5;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.hb-minor{stroke-opacity:.34}
+.hb-sulcus{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:.9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hb-route{fill:none;stroke:var(--ocean);stroke-opacity:.3;stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 7}
+.hb-pulse{
+  fill:none;stroke:var(--ocean);stroke-width:4.4;stroke-linecap:round;
+  stroke-dasharray:.07 2;stroke-dashoffset:-1;
+  animation:hbTravel var(--dur) cubic-bezier(.45,0,.55,1) var(--delay) infinite;
 }
-.net-note .on-touch{display:none}
-@media (hover:none){.net-note .on-hover{display:none}.net-note .on-touch{display:inline}}
+.hb-node{fill:var(--ocean);fill-opacity:.25;transform-box:fill-box;transform-origin:center}
+.hb-reach{animation:hbReach var(--dur) ease-out var(--delay) infinite}
+.hb-v1{animation:hbV1 3.2s ease-in-out infinite}
+@keyframes hbTravel{0%{stroke-dashoffset:.07}55%,100%{stroke-dashoffset:-1}}
+@keyframes hbReach{0%,52%{fill-opacity:.25;transform:scale(1)}57%{fill-opacity:.9;transform:scale(1.55)}78%,100%{fill-opacity:.25;transform:scale(1)}}
+@keyframes hbV1{0%,100%{fill-opacity:.3;transform:scale(1)}50%{fill-opacity:.75;transform:scale(1.3)}}
 
 /* ============================ MAIN ============================ */
 main{max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)}
@@ -402,6 +411,9 @@ footer .links a:hover{color:var(--ocean)}
   .footer-top{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:720px){
+  .hero-brain{--hb-w:132px;margin-right:-4px}
+  .hb-pulse{stroke-width:7}
+  .hb-route{stroke-width:3.2}
   :root{--gutter:1.5rem}
   .projects{grid-template-columns:1fr}
   .project-wide{flex-direction:column}

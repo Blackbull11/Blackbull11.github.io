@@ -1,7 +1,6 @@
 /* ============================================================
    Andrea Signoretti, portfolio interactions
    intro (once per session) · nav voyage boat + active link
-   (the hero's spiking network lives in hero-net.js)
    No libraries. Transform/opacity only. rAF-throttled.
    ============================================================ */
 (function () {
