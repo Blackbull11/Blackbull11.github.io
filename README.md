@@ -12,7 +12,9 @@ as static files.
 ```
 index.html      all markup + inline SVGs
 styles.css      tokens, layout, project figures, responsive, a11y
-main.js         intro (once per session), hero sea, nav voyage boat + active link
+main.js         intro (once per session), nav voyage boat + active link
+hero-net.js     hero: a live spiking network (leaky integrate-and-fire neurons with
+                depressing synapses); the cursor fires the neurons it passes over
 brain.js        Purpose figure: a live spiking network (nonlinear Hawkes process with
                 short-term synaptic depression) on a nautical chart of the brain
 favicon.svg     the boat mark

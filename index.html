@@ -25,7 +25,7 @@
 
 <link rel="preload" href="assets/wave-intro-hd.mp4" as="video" type="video/mp4">
 <script>try{if(sessionStorage.getItem('intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 <noscript><style>#preloader{display:none!important}</style></noscript>
 </head>
 <body>
@@ -111,66 +111,12 @@
     </figure>
   </div>
 
-  <!-- Sea: three swell layers, far → near. The boat sits between the far and mid
-       layers, so the mid layer's own fill is what hides the hull below its
-       waterline — the boat can never read as hovering or as swamped. -->
-  <div class="sea" aria-hidden="true">
-    <svg class="waves w2" viewBox="0 0 1440 200" preserveAspectRatio="none">
-      <defs>
-        <!-- Each layer is darkest just under its own crest line — that is the wave's
-             back face, turned away from the sky — then opens out to the hazier tone
-             of the water beyond it. The steps between layers are what make each
-             waterline legible, so the hull visibly meets the mid layer's surface. -->
-        <linearGradient id="seaFar" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#D9E8EF"/>
-          <stop offset=".35" stop-color="#E2EEF3"/>
-          <stop offset="1" stop-color="#E6F1F5"/>
-        </linearGradient>
-        <linearGradient id="seaMid" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#B3D0E1"/>
-          <stop offset=".3" stop-color="#D3E4EE"/>
-          <stop offset="1" stop-color="#DCEBF1"/>
-        </linearGradient>
-        <linearGradient id="seaNear" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#A2C2D5"/>
-          <stop offset=".4" stop-color="#AECBDB"/>
-          <stop offset="1" stop-color="#BCD5E2"/>
-        </linearGradient>
-      </defs>
-      <path id="waveFar" fill="url(#seaFar)"/>
-      <path id="foamFar" fill="none" stroke="#FFFFFF" stroke-opacity=".55"
-            stroke-width="1" vector-effect="non-scaling-stroke"/>
-    </svg>
-
-    <div class="boat" id="heroBoat">
-      <div class="captain" role="img" aria-label="Andrea on the boat"></div>
-      <svg width="120" height="96" viewBox="0 0 120 96" fill="none">
-        <path d="M62 10 V70" stroke="#0C2233" stroke-width="1.5"/>
-        <path d="M62 12 L62 66 L26 66 Z" stroke="#0C2233" stroke-width="1.5" fill="#FFFFFF"/>
-        <path d="M66 20 L66 66 L96 66 Z" stroke="#1F6E8C" stroke-width="1.5" fill="none"/>
-        <path d="M18 72 H104 L92 88 H32 Z" stroke="#0C2233" stroke-width="1.5" fill="#FFFFFF"/>
-        <path d="M62 10 L74 13 L62 17" stroke="#1F6E8C" stroke-width="1.2" fill="none"/>
-        <!-- foam curling off either bow, level with the hull's waterline (y=79) -->
-        <path d="M0 79 q6 -3.5 12 0 t12 0" stroke="#FFFFFF" stroke-width="2"
-              stroke-linecap="round" opacity=".95"/>
-        <path d="M96 79 q6 -3.5 12 0 t12 0" stroke="#FFFFFF" stroke-width="2"
-              stroke-linecap="round" opacity=".95"/>
-      </svg>
-    </div>
-
-    <svg class="waves w1" viewBox="0 0 1440 200" preserveAspectRatio="none">
-      <path id="waveMid" fill="url(#seaMid)"/>
-      <path id="foamMid" fill="none" stroke="#FFFFFF" stroke-opacity=".85"
-            stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-    </svg>
-
-    <svg class="waves w0" viewBox="0 0 1440 200" preserveAspectRatio="none">
-      <path id="waveNear" fill="url(#seaNear)"/>
-      <path id="foamNear" fill="none" stroke="#FFFFFF" stroke-opacity=".85"
-            stroke-width="1.8" stroke-linecap="round"
-            vector-effect="non-scaling-stroke"/>
-    </svg>
-  </div>
+  <!-- A live spiking network (hero-net.js): leaky integrate-and-fire neurons with
+       depressing synapses. Avalanches cross it now and then, and the cursor fires
+       the neurons it passes over. -->
+  <div class="hero-net" id="heroNet" aria-hidden="true"><canvas></canvas></div>
+  <p class="net-note">Integrate-and-fire neurons with depressing synapses.
+    <span class="on-hover">Move the cursor over them.</span><span class="on-touch">Tap them.</span></p>
 </header>
 
 <!-- ============================ MAIN ============================ -->
@@ -510,7 +456,8 @@
   </div>
 </footer>
 
-<script src="main.js?v=20"></script>
+<script src="main.js?v=24"></script>
+<script src="hero-net.js?v=1"></script>
 <script src="brain.js?v=1"></script>
 </body>
 </html>

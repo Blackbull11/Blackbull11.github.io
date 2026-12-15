@@ -125,20 +125,17 @@ nav .mark{font-family:'Instrument Serif',serif;font-size:1.15rem;color:var(--ink
 .nav-menu[open] > ul a:hover{background:var(--foam)}
 
 /* ============================ HERO ============================ */
-/* The sea is painted over the header's lower edge, so the header's bottom padding
-   keeps that band clear: the hero is centred in the open water above the swell and
-   grows the header, rather than running into the waves, when it doesn't fit.
-   --sea-h mirrors .sea's height:34vh / min-height:220px. By default the band runs
-   up to the boat's masthead (it rides the mid layer at 56% of the sea box and,
-   with heave, pitch and the captain sticker, reaches ~106px above it); on wide
-   screens the boat is moored in the open channel between copy and portrait
-   instead (see .boat) and only the far swell (42% of the box, less its crests)
-   needs clearing. Top padding clears the fixed nav and its voyage line (~85px). */
+/* The spiking network is painted over the header's lower edge, fading out towards
+   the top, so the header's bottom padding keeps its dense part clear: the hero is
+   centred in the space above it and grows the header, rather than running into it,
+   when it does not fit. Top padding clears the fixed nav and its voyage line (~85px).
+   svh, where supported, keeps a phone's collapsing toolbar from resizing the band. */
 header{
-  --sea-h:max(220px,34vh);
+  --net-h:max(220px,34vh);
   position:relative;min-height:100vh;display:flex;align-items:center;
-  overflow:hidden;padding:6.25rem 0 calc(var(--sea-h) * .44 + 124px);
+  overflow:hidden;padding:6.25rem 0 calc(var(--net-h) * .62 + 28px);
 }
+@supports (height:1svh){header{--net-h:max(220px,34svh)}}
 /* Copy on the left, capped so an open channel stays between it and the portrait. */
 .hero-inner{
   width:100%;max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter);
@@ -176,40 +173,20 @@ h1{
 }
 .portrait-fallback{display:none}
 
-/* Sea: waves + hero boat */
-.sea{position:absolute;left:0;right:0;bottom:0;height:34vh;min-height:220px;pointer-events:none;z-index:4}
-.sea svg.waves{position:absolute;bottom:0;left:0;width:100%;height:100%}
-
-/* Surge, heave and tilt are set per-frame by JS (main.js, renderHeroSea) from the
-   same swell model that draws the w1 path, so the hull is pinned to that exact
-   surface. bottom:0 is only the zero-point those offsets are measured from; the
-   17px origin offset is the hull's waterline (y=79 of the 96-unit boat SVG), so
-   the boat pitches about where it meets the water rather than about its keel. */
-.boat{
-  position:absolute;left:15%;bottom:0;
-  transform-origin:50% calc(100% - 17px);will-change:transform;
+/* Spiking network (hero-net.js) */
+.hero-net{
+  position:absolute;left:0;right:0;bottom:0;height:var(--net-h);pointer-events:none;z-index:4;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 48%);
+  mask-image:linear-gradient(to bottom,transparent,#000 48%);
 }
-/* Wide enough for an open channel between the copy (38rem, flush left) and the
-   300px portrait (flush right): moor the boat mid-channel, so its rig rises into
-   empty water and the header only has to clear the far swell. The hero column is
-   centred, so the channel's centre is 50% + (38rem - 300px) / 2 at any width;
-   60px is half the boat. Below 1240px the channel is too tight for its swing and
-   the full band is kept. */
-@media (min-width:1240px){
-  header{padding-bottom:calc(var(--sea-h) * .58 + 30px)}
-  .boat{left:calc(50% + (38rem - 300px) / 2 - 60px)}
+.hero-net canvas{display:block;width:100%;height:100%}
+.net-note{
+  position:absolute;right:var(--gutter);bottom:calc(var(--net-h) * .5);z-index:5;
+  max-width:19rem;text-align:right;font-size:.8rem;line-height:1.45;color:var(--faded);
+  text-shadow:0 0 4px #FFFFFF,0 0 8px #FFFFFF;
 }
-.boat svg{display:block}
-@keyframes bob{
-  0%,100%{transform:translateY(0) rotate(-1.2deg)}
-  50%{transform:translateY(5px) rotate(1.3deg)}
-}
-/* captain's face sticker, riding above the hull */
-.captain{
-  position:absolute;left:5%;top:5px;transform:rotate(-30deg);
-  width:44px;height:64px;z-index:2;
-  background:url('assets/sticker.png') center/contain no-repeat;
-}
+.net-note .on-touch{display:none}
+@media (hover:none){.net-note .on-hover{display:none}.net-note .on-touch{display:inline}}
 
 /* ============================ MAIN ============================ */
 main{max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)}
